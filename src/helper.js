@@ -1,5 +1,3 @@
-"use strict";
-
 const assert = (condition, errorMessage) => {
   if (!condition) {
     throw new Error(errorMessage);
@@ -14,9 +12,4 @@ const escapeRegExp = (input) => input.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const noop = () => {};
 
-module.exports = {
-  assert,
-  ordinal,
-  escapeRegExp,
-  noop,
-};
+export { assert, ordinal, escapeRegExp, noop };

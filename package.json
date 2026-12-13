@@ -2,8 +2,9 @@
   "name": "pushpulljs",
   "version": "1.0.12",
   "description": "Convenience tool to make your files' content flexible",
+  "type": "module",
   "bin": {
-    "pushpull": "./bin/cli.js"
+    "pushpull": "bin/cli.js"
   },
   "main": "./src/index.js",
   "files": [
@@ -11,32 +12,23 @@
     "src"
   ],
   "scripts": {
-    "prepublishOnly": "npm test && npm run lint",
-    "test": "jest",
-    "lint": "npm run eslint && npm run prettier",
-    "lint:fix": "npm run eslint:fix && npm run prettier:fix",
-    "eslint": "eslint .",
-    "eslint:fix": "eslint --fix .",
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write --log-level error .",
-    "upgrade-lock": "rm -rf package-lock.json node_modules && npm i"
+    "test": "vitest run",
+    "lint:fix": "npm run oxlint:fix && npm run oxfmt:fix",
+    "lint": "npm run oxlint && npm run oxfmt",
+    "oxlint:fix": "oxlint --fix",
+    "oxlint": "oxlint",
+    "oxfmt:fix": "oxfmt",
+    "oxfmt": "oxfmt --check",
+    "upgrade-lock": "rm -rf package-lock.json node_modules && npm i",
+    "update-lock": "npm up --save"
   },
   "engines": {
-    "node": ">=8.0.0"
+    "node": ">=22.18.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.9.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jest": "^29.16.6",
-    "globals": "^17.12.0",
-    "jest": "^30.5.1",
-    "prettier": "^3.9.6"
-  },
-  "allowScripts": {
-    "fsevents": true,
-    "unrs-resolver": true,
-    "@parcel/watcher": true
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "cli",
@@ -48,7 +40,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git://github.com/rlindner81/pushpull.git"
+    "url": "git+https://github.com/rlindner81/pushpull.git"
   },
   "bugs": {
     "url": "https://github.com/rlindner81/pushpull/issues"

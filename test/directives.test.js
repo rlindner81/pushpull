@@ -1,20 +1,18 @@
-"use strict";
+import { beforeEach, expect, test, vi } from "vitest";
 
-jest.mock("fs");
-const fs = require("fs");
-const processDirectives = require("../src/directives");
+vi.mock("node:fs/promises", () => ({
+  readFile: vi.fn(),
+  writeFile: vi.fn(),
+}));
 
-const mockReadFile = jest.spyOn(fs, "readFile");
-const mockWriteFile = jest.spyOn(fs, "writeFile");
+import { readFile, writeFile } from "node:fs/promises";
+import processDirectives from "../src/directives.js";
 
 const mockDirectives = (input, directives) => {
   let result = null;
-  mockReadFile.mockImplementation((_, cb) => {
-    cb(null, input);
-  });
-  mockWriteFile.mockImplementation((_, data, cb) => {
+  readFile.mockResolvedValue(input);
+  writeFile.mockImplementation(async (_, data) => {
     result = data;
-    cb(null);
   });
   return processDirectives(["_"], directives).then(() => {
     return result;
@@ -22,8 +20,8 @@ const mockDirectives = (input, directives) => {
 };
 
 beforeEach(() => {
-  mockReadFile.mockClear();
-  mockWriteFile.mockClear();
+  readFile.mockClear();
+  writeFile.mockClear();
 });
 
 test("process bad directive", () => {

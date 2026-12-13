@@ -1,11 +1,10 @@
-"use strict";
-
-const { readFileSync } = require("fs");
-const { join } = require("path");
-const { usage, parseArgs } = require("../src/args");
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test } from "vitest";
+import { usage, parseArgs } from "../src/args.js";
 
 test("usagelog", () => {
-  const readme = readFileSync(join(__dirname, "..", "README.md")).toString();
+  const readme = readFileSync(join(import.meta.dirname, "..", "README.md")).toString();
   const syntaxRe = /## Usage\n\n```([\w\W]*?)\n```/;
   const usageDoc = syntaxRe.exec(readme)[1];
   const usageLog = usage();

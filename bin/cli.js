@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-"use strict";
 
-const { usage, parseArgs } = require("../src/args");
-const { processDirectives, processFilters, noop } = require("../src/");
+import { usage, parseArgs } from "../src/args.js";
+import { processDirectives, processFilters, noop } from "../src/index.js";
 
 const args = process.argv.slice(2);
 

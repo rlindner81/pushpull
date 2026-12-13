@@ -1,15 +1,11 @@
-"use strict";
-
-const fs = require("fs");
-const { join, parse, normalize, isAbsolute } = require("path");
-const { promisify } = require("util");
-const readdirAsync = promisify(fs.readdir);
-const { assert, escapeRegExp } = require("./helper");
+import { readdir } from "node:fs/promises";
+import { join, parse, normalize, isAbsolute } from "node:path";
+import { assert, escapeRegExp } from "./helper.js";
 
 const IGNORE_DIRECTORIES = [".git", "node_modules"];
 
 const _processFilterDirectory = (startDir, withSubDirs, matchesFilepath, result = []) => {
-  return readdirAsync(startDir, { withFileTypes: true })
+  return readdir(startDir, { withFileTypes: true })
     .then((fileEntries) => {
       return Promise.all(
         fileEntries.map((fileEntry) => {
@@ -68,4 +64,4 @@ const processFilters = (...inputs) => {
   );
 };
 
-module.exports = processFilters;
+export default processFilters;

@@ -1,6 +1,4 @@
-"use strict";
-
-const { assert, ordinal } = require("./helper");
+import { assert, ordinal } from "./helper.js";
 
 const usage = () => `
 usage: pushpull '<files>' [<options>] [<directives>]
@@ -58,7 +56,4 @@ const parseArgs = (args) => {
   return { filters, directives, silent };
 };
 
-module.exports = {
-  usage,
-  parseArgs,
-};
+export { usage, parseArgs };

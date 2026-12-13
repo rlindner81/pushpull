@@ -1,11 +1,5 @@
-"use strict";
+import processDirectives from "./directives.js";
+import processFilters from "./filter.js";
 
-const processDirectives = require("./directives");
-const processFilters = require("./filter");
-const helper = require("./helper");
-
-module.exports = {
-  processFilters,
-  processDirectives,
-  ...helper,
-};
+export { processFilters, processDirectives };
+export * from "./helper.js";

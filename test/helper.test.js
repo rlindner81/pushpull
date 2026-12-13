@@ -1,6 +1,5 @@
-"use strict";
-
-const { assert, ordinal, escapeRegExp } = require("../src/helper");
+import { expect, test } from "vitest";
+import { assert, ordinal, escapeRegExp } from "../src/helper.js";
 
 test("assert", () => {
   expect(() => assert(false, "help")).toThrow("help");

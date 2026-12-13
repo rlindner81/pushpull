@@ -1,10 +1,5 @@
-"use strict";
-
-const fs = require("fs");
-const { promisify } = require("util");
-const readFileAsync = promisify(fs.readFile);
-const writeFileAsync = promisify(fs.writeFile);
-const { assert, escapeRegExp } = require("./helper");
+import { readFile, writeFile } from "node:fs/promises";
+import { assert, escapeRegExp } from "./helper.js";
 
 const _prepareMarker = (marker) =>
   escapeRegExp(marker)
@@ -45,7 +40,7 @@ const processDirectives = (filepaths, directives) => {
   return Promise.all(
     filepaths.map((filepath) => {
       let count = 0;
-      return readFileAsync(filepath).then((bytes) => {
+      return readFile(filepath).then((bytes) => {
         let data = bytes.toString();
         for (const [directiveRe, replacer] of directivesRe) {
           data = data.replace(directiveRe, (...args) => {
@@ -55,11 +50,11 @@ const processDirectives = (filepaths, directives) => {
         }
         if (count > 0) {
           markerChanges.push({ count, filepath });
-          return writeFileAsync(filepath, data);
+          return writeFile(filepath, data);
         }
       });
     }),
   ).then(() => markerChanges);
 };
 
-module.exports = processDirectives;
+export default processDirectives;

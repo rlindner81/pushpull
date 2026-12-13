@@ -1,6 +1,5 @@
-"use strict";
-
-const { processFilters, processDirectives, assert, ordinal, escapeRegExp, noop } = require("../src/");
+import { expect, test } from "vitest";
+import { processFilters, processDirectives, assert, ordinal, escapeRegExp, noop } from "../src/index.js";
 
 test("exports", () => {
   expect(processFilters).toBeInstanceOf(Function);

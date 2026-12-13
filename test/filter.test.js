@@ -1,28 +1,28 @@
-"use strict";
+import { join, normalize } from "node:path";
+import { beforeEach, expect, test, vi } from "vitest";
 
-jest.mock("fs");
-const { readdir } = require("fs");
-const { join, normalize } = require("path");
-const processFilters = require("../src/filter");
+vi.mock("node:fs/promises", () => ({
+  readdir: vi.fn(),
+}));
 
-const basedir = normalize(join(__dirname, ".."));
-const mockCwd = jest.spyOn(process, "cwd").mockImplementation(() => "/cwd");
+import { readdir } from "node:fs/promises";
+import processFilters from "../src/filter.js";
+
+const basedir = normalize(join(import.meta.dirname, ".."));
+const mockCwd = vi.spyOn(process, "cwd").mockImplementation(() => "/cwd");
 
 const mockReaddir = (hierarchy) => {
-  readdir.mockImplementation((startDir, opts, cb) => {
-    const entries = hierarchy[startDir].map((e) => {
+  readdir.mockImplementation(async (startDir) => {
+    return hierarchy[startDir].map((e) => {
       return typeof e === "string"
         ? { name: e, isDirectory: () => false, isFile: () => true }
         : { name: e.sub, isDirectory: () => true, isFile: () => false };
     });
-    cb(null, entries);
   });
 };
 
 const mockFailingReaddir = (err) => {
-  readdir.mockImplementation((startDir, opts, cb) => {
-    cb(err);
-  });
+  readdir.mockRejectedValue(err);
 };
 
 beforeEach(() => {

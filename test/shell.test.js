@@ -1,8 +1,8 @@
-/* eslint-disable jest/no-conditional-expect */
-"use strict";
+/* oxlint-disable vitest/no-conditional-expect */
 
 // The point of this test is to collect the snapshots for different platforms
-const { execSync } = require("child_process");
+import { execSync } from "node:child_process";
+import { expect, test } from "vitest";
 
 const run = (cmd) => {
   let result;

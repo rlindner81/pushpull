@@ -1,22 +1,32 @@
+# https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
 # This workflow will publish any new release to the npmjs registry
 
-name: Publish
+name: Publish Release
 
+permissions:
+  id-token: write
+  contents: read
+
+# https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#release
 on:
+  workflow_dispatch:
   release:
-    types: [created]
+    types: [released]
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-          cache: "npm"
+          cache: npm
+          # NOTE: the explicit registry-url is currently needed for the auth token to work
           registry-url: https://registry.npmjs.org/
+      # NOTE: the npm update is needed for trusted publisher id-token integration to work
+      - run: npm install -g npm@latest
       - run: npm ci
+      - run: npm test
+      - run: npm run lint
       - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
