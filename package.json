@@ -1,6 +1,6 @@
 {
   "name": "pushpulljs",
-  "version": "1.0.12",
+  "version": "1.1.0",
   "description": "Convenience tool to make your files' content flexible",
   "type": "module",
   "bin": {
